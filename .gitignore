@@ -1,0 +1,6 @@
+.DS_Store
+.playwright-mcp/
+.claude/
+# brochure et notes internes du client : ne pas publier sur un dépôt public
+docs/
+__pycache__/
