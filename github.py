@@ -1,4 +1,4 @@
-"""Publie le site sur https://github.com/grc-guinee/grc-guinee (branche main).
+"""Publie le site sur https://github.com/grc-guinee/grc-guinee.github.io (branche main).
 
 Usage : python3 github.py "message du commit"
 Relançable sans risque : chaque étape est sautée si elle est déjà faite.
@@ -6,7 +6,7 @@ Relançable sans risque : chaque étape est sautée si elle est déjà faite.
 import subprocess
 import sys
 
-REMOTE = "https://github.com/grc-guinee/grc-guinee.git"
+REMOTE = "https://github.com/grc-guinee/grc-guinee.github.io.git"
 
 
 def git(*args, check=True):
