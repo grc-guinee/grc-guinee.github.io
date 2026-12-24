@@ -1,6 +1,7 @@
 // Sans ce script, toute la page reste visible et utilisable.
 const root = document.documentElement;
 root.classList.add('js');
+const EN = root.lang === 'en';
 
 // Menu hamburger (téléphone et tablette).
 const header = document.querySelector('.top');
@@ -10,7 +11,7 @@ const toggleMenu = (open) => {
   document.body.classList.toggle('menu-open', open);
   header.style.setProperty('--bar', `${header.offsetHeight}px`);
   burger.setAttribute('aria-expanded', open);
-  burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  burger.setAttribute('aria-label', EN ? (open ? 'Close menu' : 'Open menu') : (open ? 'Fermer le menu' : 'Ouvrir le menu'));
   behind.forEach((el) => { el.inert = open; });
 };
 burger.addEventListener('click', () => toggleMenu(burger.getAttribute('aria-expanded') !== 'true'));
@@ -48,9 +49,9 @@ dialog.addEventListener('pointerdown', (e) => { if (e.target === dialog) dialog.
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
-  const subject = `${v.projet} : ${v.nom}`;
+  const subject = `${v.projet}${EN ? "" : " "}: ${v.nom}`;
   const body = [
-    v.message, '', v.nom, v.entreprise, v.telephone && `Tél. ${v.telephone}`,
+    v.message, '', v.nom, v.entreprise, v.telephone && `${EN ? 'Tel.' : 'Tél.'} ${v.telephone}`,
   ].filter((line, i) => i < 2 || line).join('\r\n');
   const link = document.createElement('a');
   link.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -58,16 +59,16 @@ form.addEventListener('submit', (e) => {
 
   const copy = document.createElement('button');
   copy.type = 'button';
-  copy.textContent = 'Copiez le message';
+  copy.textContent = EN ? 'Copy the message' : 'Copiez le message';
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(`${subject}\n\n${body}`);
-      copy.textContent = 'Message copié';
+      copy.textContent = EN ? 'Message copied' : 'Message copié';
     } catch {
-      copy.textContent = 'Copie impossible, sélectionnez votre texte ci-dessus';
+      copy.textContent = EN ? 'Copy failed, select your text above' : 'Copie impossible, sélectionnez votre texte ci-dessus';
     }
   });
-  done.replaceChildren('Votre messagerie ne s’ouvre pas ? ', copy, ` et envoyez-le à ${MAIL}.`);
+  done.replaceChildren(EN ? 'Email app not opening? ' : 'Votre messagerie ne s’ouvre pas ? ', copy, EN ? ` and send it to ${MAIL}.` : ` et envoyez-le à ${MAIL}.`);
   done.scrollIntoView({ block: 'nearest' });
 });
 
@@ -122,7 +123,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const start = performance.now();
     requestAnimationFrame(function step(now) {
       const t = Math.min(Math.max(now - start, 0) / 1800, 1);
-      el.textContent = t < 1 ? (end * (1 - (1 - t) ** 3)).toFixed(1).replace('.', ',') : text;
+      el.textContent = t < 1 ? (end * (1 - (1 - t) ** 3)).toFixed(1).replace('.', EN ? '.' : ',') : text;
       if (t < 1) requestAnimationFrame(step);
     });
   }
