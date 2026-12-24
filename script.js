@@ -94,6 +94,7 @@ jobs.forEach((job) => {
 });
 
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  document.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
   // Apparitions : les éléments qui entrent ensemble à l'écran se suivent en cascade.
   const seen = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {

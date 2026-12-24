@@ -87,7 +87,9 @@ h1{color:#fff;font-size:clamp(2rem,3.9vw,3.75rem);line-height:1.03;font-weight:5
 /* Finitions */
 .mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(9rem,12.5vw,12rem));gap:.75rem}
 .mosaic figure:first-child{grid-row:1/3}
-.mosaic img{height:100%}
+.mosaic img,.mosaic video{height:100%}
+.mosaic video{display:block;width:100%;object-fit:cover}
+.fleet figure:nth-child(2){grid-row:1/3}
 .mosaic figcaption,.craft figcaption{position:absolute;inset:auto 0 0;padding:2.5rem 1rem .8rem;color:#fff;font-weight:560;background:linear-gradient(0deg,#081c40e0,#081c4000)}
 
 /* Suivi et marché */
@@ -224,6 +226,7 @@ html:has(.mail[open]){overflow:hidden}
   .partners img{height:5.5rem}
   .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:clamp(13rem,50vw,24rem) repeat(2,clamp(8.5rem,30vw,14rem));gap:.5rem}
   .mosaic figure:first-child{grid-area:1/1/2/3}
+  .fleet figure:nth-child(2){grid-row:2/4}
   .mosaic figcaption{padding:2rem .75rem .6rem;font-size:.9375rem;line-height:1.25}
   .duo article{min-height:21rem}
   .duo article::after{background:linear-gradient(0deg,#081c40fa 20%,#081c40d9 72%,#081c4059 100%)}
