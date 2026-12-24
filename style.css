@@ -31,7 +31,8 @@ h3{font-size:1.125rem;font-weight:650;line-height:1.25;color:var(--navy)}
 .top li .nav-contact{order:1;background:var(--navy);color:#fff;font-weight:600;padding:.6rem 1.15rem;border-radius:2px;transition:background-color .2s}
 .call{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--navy);text-decoration:none;white-space:nowrap;padding:.5rem 0;font-variant-numeric:tabular-nums}
 .call svg{color:#8a6a22}
-.lang{font-weight:600;font-size:.875rem;line-height:1;color:var(--navy);text-decoration:none;padding:.5rem .55rem;border:1px solid #0b2a6333;border-radius:2px}
+.lang{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.875rem;line-height:1;color:var(--navy);text-decoration:none;padding:.5rem .55rem;border:1px solid #0b2a6333;border-radius:2px}
+.lang svg{flex:none;outline:1px solid #0b2a6326}
 .lang:hover{border-color:var(--navy)}
 .menu-info,.burger{display:none}
 
