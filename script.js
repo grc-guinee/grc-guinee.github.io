@@ -34,7 +34,7 @@ spot();
 
 // Fenêtre de message : prépare l'e-mail dans la messagerie du visiteur.
 // shortcut: pas d'envoi direct sans serveur, à remplacer par un envoi côté hébergeur une fois celui-ci choisi.
-const MAIL = 'ibrahim.k.kaba@grc-guinee.com';
+const MAIL = 'kaba@grc-guinee.com';
 const dialog = document.querySelector('.mail');
 const form = dialog.querySelector('form');
 const done = dialog.querySelector('.mail-done');
